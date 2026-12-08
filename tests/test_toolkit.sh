@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_toolkit.sh — smoke tests for the three scripts. No network, no root.
+# test_toolkit.sh — smoke tests for the four scripts. No network, no root.
 # Usage: ./tests/test_toolkit.sh
 set -u
 cd "$(dirname "$0")/.."
@@ -26,6 +26,10 @@ for i in 1 2 3 4 5 6 7; do ./backup.sh "$TMP/data" "$TMP/backups" >/dev/null 2>&
 COUNT=$(ls "$TMP/backups"/*.tar.gz 2>/dev/null | wc -l)
 if [ "$COUNT" -eq 5 ]; then PASS=$((PASS+1)); echo "PASS: backup rotation keeps 5";
 else FAIL=$((FAIL+1)); echo "FAIL: backup rotation keeps 5 (found $COUNT)"; fi
+./health-check.sh 100 >/dev/null 2>&1; check "health-check under threshold exits 0" 0 $?
+./health-check.sh 0 >/dev/null 2>&1; check "health-check over threshold exits 2" 2 $?
+./health-check.sh notanumber >/dev/null 2>&1; check "health-check bad threshold exits 1" 1 $?
+./health-check.sh 100 2>/dev/null | grep -q "Uptime:"; check "health-check prints uptime" 0 $?
 rm -rf "$TMP"
 echo "---"
 echo "$PASS passed, $FAIL failed"

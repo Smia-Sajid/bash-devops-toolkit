@@ -10,6 +10,7 @@ plain terminal.
 | Script | What it does |
 | --- | --- |
 | `disk-alert.sh [mount] [threshold%]` | Prints disk usage; exits 2 with a warning when usage passes the threshold (default `/`, 80%). |
+| `health-check.sh [memory-threshold%]` | One-line health snapshot: uptime, load average, memory and disk usage for `/`; exits 2 when memory passes the threshold (default 90%). |
 | `log-scan.sh <log-file> [lines]` | Counts and shows `ERROR` / `CRITICAL` lines in the last N lines of a log (default 200). Exits 2 when errors are found. |
 | `backup.sh <directory> [backup-dir]` | Creates a timestamped `.tar.gz` backup and keeps only the newest 5 archives for that source. |
 
@@ -19,8 +20,9 @@ plain terminal.
 ./tests/test_toolkit.sh
 ```
 
-9 checks: threshold behaviour, bad input, error detection, clean logs,
-missing files, backup creation and rotation. No network or root needed.
+13 checks: threshold behaviour, bad input, error detection, clean logs,
+missing files, backup creation and rotation, and health-check output.
+No network or root needed.
 
 ## Why this repo
 
